@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { io } from "socket.io-client";
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || `${BACKEND_URL}";
+const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:5000";
 
 const liveMatches = [
   {
@@ -150,7 +150,7 @@ export default function Home() {
   useEffect(() => {
     async function checkBackend() {
       try {
-        const response = await fetch(`${BACKEND_URL}/api/health");
+        const response = await fetch(`${BACKEND_URL}/api/health`);
         if (!response.ok) throw new Error("Backend unavailable");
         const data = await response.json();
 
@@ -167,7 +167,7 @@ export default function Home() {
     async function fetchCricketMatches() {
       try {
         const response = await fetch(
-          `${BACKEND_URL}/api/cricket/live-test"
+          `${BACKEND_URL}/api/cricket/live-test`
         );
 
         if (!response.ok) {
@@ -196,7 +196,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-  const socket = io(`${BACKEND_URL}");
+  const socket = io(BACKEND_URL);
 
   socket.on("connect", () => {
     setSocketStatus("Connected");
