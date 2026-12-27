@@ -123,7 +123,9 @@ export default function Home() {
   .map((match: any) => ({
     id: match.id,
     team1: (match.t1 || "Team 1").replace(/\s*\[[^\]]+\]$/, ""),
+    flag1: "",
     team2: (match.t2 || "Team 2").replace(/\s*\[[^\]]+\]$/, ""),
+    flag2: "",
     series: match.series || "Cricket",
     format: match.matchType
       ? match.matchType.toUpperCase()
@@ -141,7 +143,9 @@ export default function Home() {
     .map((match: any) => ({
       id : match.id,
       team1: (match.t1 || "Team 1").replace(/\s*\[[^\]]+\]$/, ""),
+      flag1: "",
       team2: (match.t2 || "Team 2").replace(/\s*\[[^\]]+\]$/, ""),
+      flag2: "",
       score1: match.t1s || "Score unavailable",
       score2: match.t2s || "Score unavailable",
       result: match.status || "Match completed",
